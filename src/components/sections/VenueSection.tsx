@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarPlus, MapPin, Navigation } from "lucide-react";
 import { WEDDING_CONFIG } from "@/config/wedding";
@@ -9,6 +9,7 @@ import { CornerFiligree, FloralSectionDivider } from "@/components/Ornaments";
 
 export function VenueSection() {
   const { venue, events } = WEDDING_CONFIG;
+  const [mapVisible, setMapVisible] = useState(false);
 
   return (
     <section id="venue" className="relative py-10 sm:py-14 px-4">
@@ -90,16 +91,26 @@ export function VenueSection() {
               </div>
             </div>
 
-            {/* Interactive Map Frame */}
-            <div className="relative min-h-[300px] bg-[#EFE3CE] border-t border-[#C99E46]/35">
-              <iframe
-                title="Map to Aarav Wedding Hall, Nallampalayam, Coimbatore"
-                src={venue.mapsEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full min-h-[300px] border-0"
-              />
-            </div>
+            {/* Interactive Map Frame — deferred until scrolled near viewport for faster initial load */}
+            <motion.div
+              onViewportEnter={() => setMapVisible(true)}
+              viewport={{ once: true, amount: "some" }}
+              className="relative min-h-[300px] bg-[#EFE3CE] border-t border-[#C99E46]/35"
+            >
+              {mapVisible ? (
+                <iframe
+                  title="Map to Aarav Wedding Hall, Nallampalayam, Coimbatore"
+                  src={venue.mapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-full w-full min-h-[300px] border-0"
+                />
+              ) : (
+                <div className="flex h-[300px] items-center justify-center font-serif italic text-sm text-[#7A5458]">
+                  Loading map...
+                </div>
+              )}
+            </motion.div>
           </div>
         </motion.div>
       </div>

@@ -10,14 +10,14 @@ import "./globals.css";
 const cinzel = Cinzel({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600"],
   display: "swap",
 });
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -32,7 +32,7 @@ const greatVibes = Great_Vibes({
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"],
   display: "swap",
 });
 
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/images/gallery-4.jpg",
-        width: 1200,
-        height: 800,
+        url: "/images/mandap-hero.jpg",
+        width: 760,
+        height: 1018,
         alt: "K.B. Hariharasudhan & A. Nithya Sree Wedding Invitation",
       },
     ],
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     title: "K.B. Hariharasudhan & A. Nithya Sree | 14 December 2026",
     description:
       "You are cordially invited to celebrate our wedding at Aarav Wedding Hall, Coimbatore.",
-    images: ["/images/gallery-4.jpg"],
+    images: ["/images/mandap-hero.jpg"],
   },
 };
 
