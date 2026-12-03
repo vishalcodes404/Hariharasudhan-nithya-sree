@@ -50,9 +50,9 @@ export function WeddingInvitationApp() {
 
   return (
     <WeddingAudioProvider>
-      {/* Mobile-first invitation frame on both mobile and laptop */}
+      {/* Full-screen on mobile; mobile-proportioned invitation frame on laptop/desktop */}
       <div className="min-h-screen w-full bg-[#EADBC2] flex justify-center overflow-x-hidden">
-        <div className="paper-texture relative min-h-screen w-full max-w-[460px] shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-hidden">
+        <div className="paper-texture relative min-h-screen w-full sm:max-w-[460px] sm:shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-hidden">
           <EnvelopeIntro
             isOpen={introOpen}
             onComplete={handleIntroComplete}

@@ -22,7 +22,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={containerRef}
-      className="relative min-h-[100svh] w-full flex flex-col items-center justify-center overflow-hidden bg-[#FAF4E8] pt-12 pb-14"
+      className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-[#FAF4E8] pt-10 pb-10"
     >
       {/* Parallax Traditional Mandap Courtyard Artwork (Video 1 Aesthetic) */}
       <motion.div
@@ -34,7 +34,7 @@ export function HeroSection() {
           alt="Traditional South Indian floral wedding mandap courtyard"
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 640px) 100vw, 460px"
           className="object-cover object-center opacity-95"
         />
         {/* Soft ivory luminous veil in the upper-middle sky space for regal legibility */}

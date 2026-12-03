@@ -16,10 +16,10 @@ export function ClosingSection() {
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.85 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.48 }}
         className="relative z-10 mx-auto flex flex-col items-center"
       >
         <AuspiciousEmblem className="h-16 w-16 mb-5" />

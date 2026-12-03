@@ -27,10 +27,10 @@ function OrnamentalPortraitCard({
 }: PortraitCardProps) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
       className="group flex flex-col items-center text-center"
     >
       {/* Cusped Indian Arch Ornamental Frame */}
@@ -77,14 +77,14 @@ export function CoupleSection() {
   const { couple } = WEDDING_CONFIG;
 
   return (
-    <section id="couple" className="relative py-16 sm:py-24 px-4 sm:px-6">
+    <section id="couple" className="relative py-10 sm:py-14 px-4">
       <div className="mx-auto max-w-5xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-12 sm:mb-16"
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45 }}
+          className="text-center mb-8 sm:mb-10"
         >
           <span className="font-display text-xs tracking-[0.3em] uppercase text-[#946D22]">
             Two Souls, One Sacred Bond

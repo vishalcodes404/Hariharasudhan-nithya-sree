@@ -85,8 +85,8 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
       aria-modal="true"
       aria-label="Wedding Invitation Envelope"
     >
-      {/* Full-page on mobile; full-height mobile-proportioned portrait on laptop */}
-      <div className="relative h-[100dvh] w-full sm:w-auto sm:aspect-[9/16] sm:max-w-full overflow-hidden sm:shadow-[0_0_80px_rgba(0,0,0,0.85)]">
+      {/* True edge-to-edge full-screen on mobile; full-height 9:16 portrait on desktop */}
+      <div className="relative h-full w-full sm:h-[100dvh] sm:w-auto sm:aspect-[9/16] sm:max-w-full overflow-hidden sm:shadow-[0_0_80px_rgba(0,0,0,0.85)]">
         <video
           ref={videoRef}
           src="/videos/intro-envelope.mp4"

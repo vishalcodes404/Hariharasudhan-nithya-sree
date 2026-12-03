@@ -9,14 +9,14 @@ import { CornerFiligree, FloralSectionDivider } from "@/components/Ornaments";
 
 export function EventsSection() {
   return (
-    <section id="events" className="relative py-16 sm:py-24 px-4 sm:px-6">
+    <section id="events" className="relative py-10 sm:py-14 px-4">
       <div className="mx-auto max-w-5xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-12 sm:mb-14"
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45 }}
+          className="text-center mb-8 sm:mb-10"
         >
           <span className="font-display text-xs tracking-[0.3em] uppercase text-[#946D22]">
             Auspicious Schedule
@@ -33,12 +33,12 @@ export function EventsSection() {
             return (
               <motion.article
                 key={event.id}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{
-                  duration: 0.75,
-                  delay: index * 0.15,
+                  duration: 0.48,
+                  delay: index * 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="group relative flex flex-col justify-between rounded-2xl border border-[#C99E46]/55 bg-[#FFFDF8]/95 p-7 sm:p-10 shadow-[0_20px_50px_rgba(74,14,23,0.09)] transition-shadow hover:shadow-[0_26px_64px_rgba(74,14,23,0.14)]"

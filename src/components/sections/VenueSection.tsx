@@ -11,14 +11,14 @@ export function VenueSection() {
   const { venue, events } = WEDDING_CONFIG;
 
   return (
-    <section id="venue" className="relative py-12 sm:py-16 px-4">
+    <section id="venue" className="relative py-10 sm:py-14 px-4">
       <div className="mx-auto w-full">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-10"
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.45 }}
+          className="text-center mb-8"
         >
           <span className="font-display text-xs tracking-[0.3em] uppercase text-[#946D22]">
             Sacred Destination
@@ -30,10 +30,10 @@ export function VenueSection() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.48 }}
           className="relative overflow-hidden rounded-3xl border border-[#C99E46]/55 bg-[#FFFDF8]/95 shadow-[0_24px_60px_rgba(74,14,23,0.1)]"
         >
           <CornerFiligree position="top-left" className="absolute left-3 top-3 z-10" />

@@ -13,13 +13,13 @@ export function FamilySection() {
   const { groomParents, brideParents, invitationText } = WEDDING_CONFIG.families;
 
   return (
-    <section id="families" className="relative py-16 sm:py-24 px-4 sm:px-6">
+    <section id="families" className="relative py-10 sm:py-14 px-4">
       <motion.div
-        initial={{ opacity: 0, y: 36 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        className="relative mx-auto max-w-4xl rounded-2xl border border-[#C99E46]/55 bg-[#FFFDF8]/90 p-7 sm:p-12 md:p-16 shadow-[0_24px_60px_rgba(74,14,23,0.08)]"
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+        className="relative mx-auto max-w-4xl rounded-2xl border border-[#C99E46]/55 bg-[#FFFDF8]/90 p-6 sm:p-10 shadow-[0_24px_60px_rgba(74,14,23,0.08)]"
       >
         {/* Inner Double Ornamental Border */}
         <div
