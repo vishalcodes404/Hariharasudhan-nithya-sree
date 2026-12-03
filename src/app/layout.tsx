@@ -50,21 +50,21 @@ export const metadata: Metadata = {
         ? `https://${process.env.VERCEL_URL}`
         : "http://localhost:3000")
   ),
-  title: "K.B. Hariharasudhan & A. Nithya Sree | Wedding Invitation — 14 December 2026",
+  title: "Hari & Nithya | Wedding Invitation — 13 & 14 December 2026",
   description:
-    "With the blessings of our beloved families, we cordially invite you to celebrate the wedding of K.B. Hariharasudhan & A. Nithya Sree on 14 December 2026 at Aarav Wedding Hall, Coimbatore.",
+    "With the blessings of our beloved families, we cordially invite you to celebrate the wedding of Hari & Nithya on 13 & 14 December 2026 at Aarav Wedding Hall, Coimbatore.",
   keywords: [
-    "K.B. Hariharasudhan",
-    "A. Nithya Sree",
+    "Hari",
+    "Nithya",
     "South Indian Wedding Invitation",
     "Coimbatore Wedding",
     "Aarav Wedding Hall",
-    "14 December 2026",
+    "13 & 14 December 2026",
   ],
   openGraph: {
-    title: "The Wedding Celebration of K.B. Hariharasudhan & A. Nithya Sree",
+    title: "The Wedding Celebration of Hari & Nithya",
     description:
-      "Join us on Sunday, 13 December 2026 (Reception) & Monday, 14 December 2026 (Wedding Ceremony) at Aarav Wedding Hall, Coimbatore.",
+      "Join us on Sunday, 13 December 2026 (Reception) & Monday, 14 December 2026 (Wedding) at Aarav Wedding Hall, Coimbatore.",
     type: "website",
     locale: "en_IN",
     images: [
@@ -72,13 +72,13 @@ export const metadata: Metadata = {
         url: "/images/mandap-hero.jpg",
         width: 760,
         height: 1018,
-        alt: "K.B. Hariharasudhan & A. Nithya Sree Wedding Invitation",
+        alt: "Hari & Nithya Wedding Invitation",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "K.B. Hariharasudhan & A. Nithya Sree | 14 December 2026",
+    title: "Hari & Nithya | 13 & 14 December 2026",
     description:
       "You are cordially invited to celebrate our wedding at Aarav Wedding Hall, Coimbatore.",
     images: ["/images/mandap-hero.jpg"],

@@ -70,12 +70,21 @@ export function HeroSection() {
           </span>
         </h1>
 
-        <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#C99E46]/60 bg-[#FAF4E8]/90 px-6 py-2.5 shadow-[0_6px_22px_rgba(74,14,23,0.1)]">
+        <div className="mt-6 inline-flex items-center gap-3 rounded-full border border-[#C99E46]/60 bg-[#FAF4E8]/92 px-6 py-2.5 shadow-[0_6px_22px_rgba(74,14,23,0.1)]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#D65A7B]" />
-          <span className="font-display text-sm tracking-[0.26em] font-semibold text-[#4A0E17]">
+          <span className="font-display text-sm tracking-[0.22em] font-semibold text-[#4A0E17]">
             {WEDDING_CONFIG.dateDisplay}
           </span>
           <span className="h-1.5 w-1.5 rounded-full bg-[#D65A7B]" />
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-display tracking-[0.16em] uppercase text-[#4A0E17]">
+          <span className="rounded-full border border-[#C99E46]/45 bg-[#FAF4E8]/85 px-3.5 py-1">
+            {WEDDING_CONFIG.receptionSummary}
+          </span>
+          <span className="rounded-full border border-[#C99E46]/45 bg-[#FAF4E8]/85 px-3.5 py-1">
+            {WEDDING_CONFIG.weddingSummary}
+          </span>
         </div>
 
         <p className="mt-4 font-serif italic text-base sm:text-lg text-[#5F3D40]">

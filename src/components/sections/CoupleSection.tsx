@@ -37,15 +37,14 @@ function OrnamentalPortraitCard({
       <div className="relative w-full max-w-[330px] aspect-[3/4] p-3">
         {/* Outer Gold Filigree Arch Border */}
         <div className="relative h-full w-full overflow-hidden rounded-t-[150px] rounded-b-2xl border-2 border-[#C99E46] bg-[#EFE3CE] p-2 shadow-[0_20px_50px_rgba(74,14,23,0.16)]">
-          <div className="relative h-full w-full overflow-hidden rounded-t-[140px] rounded-b-xl border border-[#4A0E17]/25">
+          <div className="relative h-full w-full overflow-hidden rounded-t-[140px] rounded-b-xl border border-[#4A0E17]/25 bg-[radial-gradient(circle_at_50%_38%,#FFFDF8_0%,#F6EAD4_65%,#E9D3B0_100%)]">
             <Image
               src={imageSrc}
               alt={imageAlt}
               fill
               sizes="(max-width: 768px) 90vw, 330px"
-              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+              className="object-contain object-bottom pt-6 pb-2 px-4 transition-transform duration-700 ease-out group-hover:scale-105 drop-shadow-[0_14px_18px_rgba(74,14,23,0.22)]"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#34080F]/35 via-transparent to-transparent" />
           </div>
         </div>
 

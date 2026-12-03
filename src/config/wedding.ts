@@ -21,20 +21,22 @@ export interface GalleryItem {
 
 export const WEDDING_CONFIG = {
   couple: {
-    groomName: "K.B. HARIHARASUDHAN",
-    groomShort: "Hariharasudhan",
+    groomName: "HARI",
+    groomShort: "Hari",
     groomQualification: "B.A. (Hons.), Singapore",
     groomBio:
       "Grounded in tradition and inspired by global horizons, carrying forward the warmth and values of his family with quiet grace.",
-    groomPhoto: "/images/groom-portrait.jpg",
-    brideName: "A. NITHYA SREE",
-    brideShort: "Nithya Sree",
+    groomPhoto: "/images/groom-statue.png",
+    brideName: "NITHYA",
+    brideShort: "Nithya",
     brideQualification: "B.B.A (CA)",
     brideBio:
       "Radiant with timeless grace and gentle kindness, weaving cherished heritage into every joyful moment ahead.",
-    bridePhoto: "/images/bride-portrait.jpg",
+    bridePhoto: "/images/bride-statue.png",
   },
-  dateDisplay: "14 DECEMBER 2026",
+  dateDisplay: "13 & 14 DECEMBER 2026",
+  receptionSummary: "13 Dec · Reception",
+  weddingSummary: "14 Dec · Wedding",
   muhurthamIso: "2026-12-14T06:30:00+05:30",
   intro: {
     blessingsLine: "With the blessings of our elders",
@@ -154,7 +156,7 @@ export const WEDDING_CONFIG = {
   closing: {
     quote: "Your presence will make our celebration even more special.",
     signOff: "With love and gratitude,",
-    coupleNames: "K.B. Hariharasudhan & A. Nithya Sree",
+    coupleNames: "Hari & Nithya",
     compliments: "With best compliments from Friends and Family.",
   },
 } as const;
