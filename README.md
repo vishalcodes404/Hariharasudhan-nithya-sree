@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# K.B. Hariharasudhan & A. Nithya Sree — Wedding Invitation
 
-## Getting Started
+A single-page luxury traditional South Indian digital wedding invitation built with **Next.js App Router**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Lucide Icons**.
 
-First, run the development server:
+## Features
+
+- **Cinematic 3D Maroon Envelope Opening**: Deep maroon velvet envelope with raised white floral embroidery flaps, glowing antique-gold wax seal, `"Tap to Open Invitation"`, cream deckled-paper reveal (`"With the blessings of our elders"`), `Skip Intro` option, `sessionStorage` remembrance, and a `Replay Envelope` control.
+- **Traditional Indian Floral Mandap Hero**: Watercolor-and-gouache courtyard mandap backdrop, swaying hanging rose & jasmine garlands, floating flower petals, and parallax typography.
+- **Complete Wedding Story Sections**:
+  1. Hero (`THE WEDDING CELEBRATION`)
+  2. Family Invitation (Groom's & Bride's Parents)
+  3. Meet the Couple (Ornamental cusped-arch portrait frames)
+  4. Live Muhurtham Countdown (`14 December 2026, 6:30 AM IST`)
+  5. Wedding Events (Reception & Wedding Ceremony with Google Calendar & `.ICS` downloads)
+  6. Venue (`Aarav Wedding Hall, Near Amitha School, Nallampalayam, Coimbatore` with Google Maps directions & embedded map)
+  7. Wedding Gallery with full-screen Lightbox, keyboard arrows, and mobile touch-swipe navigation
+  8. Functional RSVP with configurable WhatsApp integration
+  9. Closing blessings & replay control
+- **Soothing Traditional Ambient Audio**: Built-in Web Audio classical tanpura & chime ambiance with mute/play toggle.
+
+## Configuration
+
+1. **WhatsApp RSVP Recipient Number**:
+   Copy `.env.example` to `.env.local` (or set it in your Vercel project settings):
+   ```env
+   NEXT_PUBLIC_WHATSAPP_NUMBER=91XXXXXXXXXX
+   ```
+   Leave empty to open WhatsApp with the formatted RSVP text so guests can pick a recipient directly.
+
+2. **Couple Photos, Gallery Images & Text**:
+   Update `src/config/wedding.ts` and replace files in `public/images/`:
+   - `public/images/mandap-hero.jpg`
+   - `public/images/groom-portrait.jpg`
+   - `public/images/bride-portrait.jpg`
+   - `public/images/gallery-1.jpg` through `public/images/gallery-6.jpg`
+
+## Development & Vercel Deployment
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For production verification:
+```bash
+npm run lint
+npm run build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy directly to **Vercel** by connecting this repository — no extra build configuration is required.

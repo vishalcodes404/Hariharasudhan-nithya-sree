@@ -1,0 +1,78 @@
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
+import { EnvelopeIntro } from "@/components/EnvelopeIntro";
+import { PetalLayer } from "@/components/PetalLayer";
+import { useWeddingAudio, WeddingAudioProvider } from "@/components/WeddingAudio";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { FamilySection } from "@/components/sections/FamilySection";
+import { CoupleSection } from "@/components/sections/CoupleSection";
+import { CountdownSection } from "@/components/sections/CountdownSection";
+import { EventsSection } from "@/components/sections/EventsSection";
+import { VenueSection } from "@/components/sections/VenueSection";
+import { ClosingSection } from "@/components/sections/ClosingSection";
+
+function FloatingAudioButton({ hidden }: { hidden: boolean }) {
+  const { isPlaying, toggleMusic } = useWeddingAudio();
+  if (hidden) return null;
+
+  return (
+    <button
+      type="button"
+      onClick={toggleMusic}
+      aria-label={isPlaying ? "Mute wedding music" : "Play wedding music"}
+      title={isPlaying ? "Mute ambiance" : "Play traditional ambiance"}
+      className={`fixed bottom-4 right-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition ${
+        isPlaying
+          ? "border-[#C99E46] bg-[#4A0E17]/90 text-[#F4E6CA]"
+          : "border-[#C99E46]/55 bg-[#FAF4E8]/90 text-[#4A0E17] hover:bg-[#F2E6D0]"
+      }`}
+    >
+      {isPlaying ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+    </button>
+  );
+}
+
+export function WeddingInvitationApp() {
+  const [introOpen, setIntroOpen] = useState(true);
+
+  useEffect(() => {
+    document.body.style.overflow = introOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [introOpen]);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroOpen(false);
+  }, []);
+
+  return (
+    <WeddingAudioProvider>
+      {/* Mobile-first invitation frame on both mobile and laptop */}
+      <div className="min-h-screen w-full bg-[#EADBC2] flex justify-center overflow-x-hidden">
+        <div className="paper-texture relative min-h-screen w-full max-w-[460px] shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-hidden">
+          <EnvelopeIntro
+            isOpen={introOpen}
+            onComplete={handleIntroComplete}
+          />
+
+          <FloatingAudioButton hidden={introOpen} />
+
+          <PetalLayer active={!introOpen} />
+
+          <main className="relative z-20">
+            <HeroSection />
+            <FamilySection />
+            <CoupleSection />
+            <CountdownSection />
+            <EventsSection />
+            <VenueSection />
+            <ClosingSection />
+          </main>
+        </div>
+      </div>
+    </WeddingAudioProvider>
+  );
+}
