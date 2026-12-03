@@ -77,7 +77,7 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
       aria-modal="true"
       aria-label="Wedding Invitation Envelope"
     >
-      {/* True edge-to-edge full-screen on mobile; full-height 9:16 portrait on desktop */}
+      {/* True edge-to-edge full-screen on mobile (behind status & bottom bars); 9:16 portrait on desktop */}
       <div className="relative h-full w-full sm:h-[100dvh] sm:w-auto sm:aspect-[9/16] sm:max-w-full overflow-hidden sm:shadow-[0_0_80px_rgba(0,0,0,0.85)]">
         {/* Instant 0ms poster image underneath so iOS Safari & mobile never show blank maroon */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -112,7 +112,7 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
               initial={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.25 } }}
               aria-label="Tap to Open Wedding Invitation"
-              className="group absolute inset-0 z-20 flex flex-col items-center justify-end pb-14 sm:pb-16 cursor-pointer focus:outline-none"
+              className="group absolute inset-0 z-20 flex flex-col items-center justify-end pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 cursor-pointer focus:outline-none"
             >
               <motion.span
                 animate={{ opacity: [0.8, 1, 0.8] }}
