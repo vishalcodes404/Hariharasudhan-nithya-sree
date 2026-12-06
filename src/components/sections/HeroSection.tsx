@@ -21,7 +21,7 @@ export function HeroSection() {
     <section
       id="hero"
       ref={containerRef}
-      className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center overflow-hidden bg-[#FAF4E8] pt-10 pb-10"
+      className="relative safari-hero-min-h w-full flex flex-col items-center justify-center overflow-hidden bg-[#FAF4E8] pt-[max(2.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))]"
     >
       {/* Parallax Traditional Mandap Courtyard Artwork (Video 1 Aesthetic) */}
       <motion.div

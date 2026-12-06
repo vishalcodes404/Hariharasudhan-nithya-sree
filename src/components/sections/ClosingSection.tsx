@@ -9,7 +9,7 @@ export function ClosingSection() {
   const { closing } = WEDDING_CONFIG;
 
   return (
-    <footer className="relative mt-8 overflow-hidden bg-[#3B0911] px-5 py-16 text-center text-[#FAF4E8]">
+    <footer className="relative mt-8 overflow-hidden bg-[#3B0911] px-5 pt-16 pb-[max(4rem,calc(env(safe-area-inset-bottom)+3rem))] text-center text-[#FAF4E8]">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#C99E46] to-transparent"
         aria-hidden="true"

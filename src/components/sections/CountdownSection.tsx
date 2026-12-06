@@ -124,7 +124,7 @@ export function CountdownSection() {
                 exit={{ rotateY: -105, x: "-100%", opacity: 0 }}
                 transition={{ duration: 1.85, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformOrigin: "left center" }}
-                className="relative h-full w-1/2 border-r-[1.5px] border-[#C99E46] bg-gradient-to-br from-[#5B131D] via-[#4A0E17] to-[#34080F] p-3"
+                className="relative h-full w-1/2 border-r-[1.5px] border-[#C99E46] bg-gradient-to-br from-[#5B131D] via-[#4A0E17] to-[#34080F] p-3 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]"
               >
                 <div className="h-full w-full rounded-xl border border-[#C99E46]/45" />
               </motion.div>
@@ -135,7 +135,7 @@ export function CountdownSection() {
                 exit={{ rotateY: 105, x: "100%", opacity: 0 }}
                 transition={{ duration: 1.85, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformOrigin: "right center" }}
-                className="relative h-full w-1/2 border-l-[1.5px] border-[#C99E46] bg-gradient-to-bl from-[#5B131D] via-[#4A0E17] to-[#34080F] p-3"
+                className="relative h-full w-1/2 border-l-[1.5px] border-[#C99E46] bg-gradient-to-bl from-[#5B131D] via-[#4A0E17] to-[#34080F] p-3 [backface-visibility:hidden] [-webkit-backface-visibility:hidden]"
               >
                 <div className="h-full w-full rounded-xl border border-[#C99E46]/45" />
               </motion.div>

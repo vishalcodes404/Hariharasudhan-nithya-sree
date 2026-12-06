@@ -118,9 +118,44 @@
 
 html,
 body {
-  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: -webkit-fill-available;
   background-color: #faf4e8;
   overscroll-behavior-y: none;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+/* iOS Safari full-bleed viewport helpers with svh/dvh/lvh fallbacks */
+.safari-full-bleed {
+  position: fixed;
+  top: calc(-1 * env(safe-area-inset-top, 0px));
+  right: calc(-1 * env(safe-area-inset-right, 0px));
+  bottom: calc(-1 * env(safe-area-inset-bottom, 0px));
+  left: calc(-1 * env(safe-area-inset-left, 0px));
+  min-height: 100vh;
+  min-height: 100lvh;
+}
+
+.safari-hero-min-h {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.safari-app-min-h {
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
 }
 
 /* GPU-composited petal fall animation */
@@ -136,7 +171,7 @@ body {
     opacity: var(--petal-op, 0.75);
   }
   100% {
-    transform: translate3d(var(--petal-drift, 20px), 105vh, 0)
+    transform: translate3d(var(--petal-drift, 20px), 105lvh, 0)
       rotate(calc(var(--petal-rot, 0deg) + 340deg));
     opacity: 0;
   }

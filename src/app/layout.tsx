@@ -38,7 +38,6 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#FAF4E8",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -92,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${cinzel.variable} ${cormorant.variable} ${greatVibes.variable} ${jakarta.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-[100dvh] bg-[#FAF4E8] text-[#2B1618] font-sans selection:bg-[#4A0E17] selection:text-[#FAF4E8] overflow-x-hidden">
+      <body className="min-h-[100svh] bg-[#FAF4E8] text-[#2B1618] font-sans selection:bg-[#4A0E17] selection:text-[#FAF4E8] overflow-x-clip">
         {children}
         <Analytics />
       </body>

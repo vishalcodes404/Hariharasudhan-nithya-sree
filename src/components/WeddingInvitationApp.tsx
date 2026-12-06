@@ -37,7 +37,7 @@ function FloatingAudioButton({ hidden }: { hidden: boolean }) {
       onClick={toggleMusic}
       aria-label={isPlaying ? "Mute wedding music" : "Play wedding music"}
       title={isPlaying ? "Mute wedding song" : "Play wedding song"}
-      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition ${
+      className={`fixed bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] right-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition ${
         isPlaying
           ? "border-[#C99E46] bg-[#4A0E17]/90 text-[#F4E6CA]"
           : "border-[#C99E46]/55 bg-[#FAF4E8]/90 text-[#4A0E17] hover:bg-[#F2E6D0]"
@@ -53,9 +53,11 @@ function WeddingInvitationContent() {
   const { startMusic } = useWeddingAudio();
 
   useEffect(() => {
-    document.body.style.overflow = introOpen ? "hidden" : "";
+    if (!introOpen) return;
+    const prevHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+    document.documentElement.style.overscrollBehavior = "none";
     return () => {
-      document.body.style.overflow = "";
+      document.documentElement.style.overscrollBehavior = prevHtmlOverscroll;
     };
   }, [introOpen]);
 
@@ -65,8 +67,12 @@ function WeddingInvitationContent() {
   }, [startMusic]);
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[#EADBC2] flex justify-center overflow-x-hidden">
-      <div className="paper-texture relative min-h-[100dvh] w-full sm:max-w-[460px] sm:shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-hidden">
+    <div
+      className={`w-full bg-[#EADBC2] flex justify-center overflow-x-clip ${
+        introOpen ? "h-[100svh] overflow-hidden" : "safari-app-min-h"
+      }`}
+    >
+      <div className="paper-texture relative safari-app-min-h w-full sm:max-w-[460px] sm:shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-clip">
         <EnvelopeIntro
           isOpen={introOpen}
           onComplete={handleIntroComplete}
