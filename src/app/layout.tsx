@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import {
   Cinzel,
   Cormorant_Garamond,
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-[100dvh] bg-[#FAF4E8] text-[#2B1618] font-sans selection:bg-[#4A0E17] selection:text-[#FAF4E8] overflow-x-hidden">
         {children}
+        <Analytics />
       </body>
     </html>
   );
