@@ -116,6 +116,42 @@
   transform-origin: top center;
 }
 
+html,
+body {
+  min-height: 100%;
+  background-color: #faf4e8;
+  overscroll-behavior-y: none;
+}
+
+/* GPU-composited petal fall animation */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(var(--petal-rot, 0deg));
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-op, 0.75);
+  }
+  88% {
+    opacity: var(--petal-op, 0.75);
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 20px), 105vh, 0)
+      rotate(calc(var(--petal-rot, 0deg) + 340deg));
+    opacity: 0;
+  }
+}
+
+.petal-fall {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  animation-name: petalFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

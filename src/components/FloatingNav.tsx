@@ -6,7 +6,6 @@ import { MailOpen, Volume2, VolumeX } from "lucide-react";
 import { useWeddingAudio } from "./WeddingAudio";
 
 const NAV_ITEMS = [
-  { label: "Families", href: "#families" },
   { label: "Couple", href: "#couple" },
   { label: "Countdown", href: "#countdown" },
   { label: "Events", href: "#events" },

@@ -1,17 +1,31 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { MotionConfig } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { EnvelopeIntro } from "@/components/EnvelopeIntro";
 import { PetalLayer } from "@/components/PetalLayer";
 import { useWeddingAudio, WeddingAudioProvider } from "@/components/WeddingAudio";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { FamilySection } from "@/components/sections/FamilySection";
 import { CoupleSection } from "@/components/sections/CoupleSection";
-import { CountdownSection } from "@/components/sections/CountdownSection";
-import { EventsSection } from "@/components/sections/EventsSection";
-import { VenueSection } from "@/components/sections/VenueSection";
-import { ClosingSection } from "@/components/sections/ClosingSection";
+
+const CountdownSection = dynamic(
+  () => import("@/components/sections/CountdownSection").then((m) => m.CountdownSection),
+  { ssr: true }
+);
+const EventsSection = dynamic(
+  () => import("@/components/sections/EventsSection").then((m) => m.EventsSection),
+  { ssr: true }
+);
+const VenueSection = dynamic(
+  () => import("@/components/sections/VenueSection").then((m) => m.VenueSection),
+  { ssr: true }
+);
+const ClosingSection = dynamic(
+  () => import("@/components/sections/ClosingSection").then((m) => m.ClosingSection),
+  { ssr: true }
+);
 
 function FloatingAudioButton({ hidden }: { hidden: boolean }) {
   const { isPlaying, toggleMusic } = useWeddingAudio();
@@ -22,8 +36,8 @@ function FloatingAudioButton({ hidden }: { hidden: boolean }) {
       type="button"
       onClick={toggleMusic}
       aria-label={isPlaying ? "Mute wedding music" : "Play wedding music"}
-      title={isPlaying ? "Mute ambiance" : "Play traditional ambiance"}
-      className={`fixed bottom-4 right-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition ${
+      title={isPlaying ? "Mute wedding song" : "Play wedding song"}
+      className={`fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border shadow-lg backdrop-blur-md transition ${
         isPlaying
           ? "border-[#C99E46] bg-[#4A0E17]/90 text-[#F4E6CA]"
           : "border-[#C99E46]/55 bg-[#FAF4E8]/90 text-[#4A0E17] hover:bg-[#F2E6D0]"
@@ -49,30 +63,31 @@ export function WeddingInvitationApp() {
   }, []);
 
   return (
-    <WeddingAudioProvider>
-      {/* Full-screen on mobile; mobile-proportioned invitation frame on laptop/desktop */}
-      <div className="min-h-screen w-full bg-[#EADBC2] flex justify-center overflow-x-hidden">
-        <div className="paper-texture relative min-h-screen w-full sm:max-w-[460px] sm:shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-hidden">
-          <EnvelopeIntro
-            isOpen={introOpen}
-            onComplete={handleIntroComplete}
-          />
+    <MotionConfig reducedMotion="user">
+      <WeddingAudioProvider>
+        {/* Full-screen on mobile; mobile-proportioned invitation frame on laptop/desktop */}
+        <div className="min-h-[100dvh] w-full bg-[#EADBC2] flex justify-center overflow-x-hidden">
+          <div className="paper-texture relative min-h-[100dvh] w-full sm:max-w-[460px] sm:shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-hidden">
+            <EnvelopeIntro
+              isOpen={introOpen}
+              onComplete={handleIntroComplete}
+            />
 
-          <FloatingAudioButton hidden={introOpen} />
+            <FloatingAudioButton hidden={introOpen} />
 
-          <PetalLayer active={!introOpen} />
+            <PetalLayer active={!introOpen} />
 
-          <main className="relative z-20">
-            <HeroSection />
-            <FamilySection />
-            <CoupleSection />
-            <CountdownSection />
-            <EventsSection />
-            <VenueSection />
-            <ClosingSection />
-          </main>
+            <main className="relative z-20">
+              <HeroSection />
+              <CoupleSection />
+              <CountdownSection />
+              <EventsSection />
+              <VenueSection />
+              <ClosingSection />
+            </main>
+          </div>
         </div>
-      </div>
-    </WeddingAudioProvider>
+      </WeddingAudioProvider>
+    </MotionConfig>
   );
 }

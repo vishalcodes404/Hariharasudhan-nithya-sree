@@ -23,13 +23,11 @@ export const WEDDING_CONFIG = {
   couple: {
     groomName: "HARI",
     groomShort: "Hari",
-    groomQualification: "B.A. (Hons.), Singapore",
     groomBio:
       "Grounded in tradition and inspired by global horizons, carrying forward the warmth and values of his family with quiet grace.",
     groomPhoto: "/images/groom-statue.png",
     brideName: "NITHYA",
     brideShort: "Nithya",
-    brideQualification: "B.B.A (CA)",
     brideBio:
       "Radiant with timeless grace and gentle kindness, weaving cherished heritage into every joyful moment ahead.",
     bridePhoto: "/images/bride-statue.png",
@@ -42,20 +40,6 @@ export const WEDDING_CONFIG = {
     blessingsLine: "With the blessings of our elders",
     subtitle: "Together with our beloved families, we invite you to share in our joy",
     tapPrompt: "Tap to Open Invitation",
-  },
-  families: {
-    groomParents: {
-      father: "Mr. K. Balakrishnan",
-      mother: "Mrs. S. Leelavathi",
-      label: "Groom's Parents",
-    },
-    brideParents: {
-      father: "Mr. M. Ananthakumar",
-      mother: "Mrs. A. Subha",
-      label: "Bride's Parents",
-    },
-    invitationText:
-      "With the blessings of our beloved families, we cordially invite you to celebrate this auspicious occasion.",
   },
   events: [
     {

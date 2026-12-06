@@ -94,7 +94,7 @@ export function HeroSection() {
 
       {/* Scroll Down Prompt */}
       <motion.a
-        href="#families"
+        href="#couple"
         animate={{ y: [0, 5, 0] }}
         transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
         className="relative z-20 mt-8 inline-flex flex-col items-center gap-1 text-[#4A0E17]/80 hover:text-[#4A0E17] transition"

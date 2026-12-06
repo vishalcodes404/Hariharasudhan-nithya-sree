@@ -9,7 +9,6 @@ import { FloralSectionDivider } from "@/components/Ornaments";
 interface PortraitCardProps {
   roleLabel: string;
   name: string;
-  qualification: string;
   bio: string;
   imageSrc: string;
   imageAlt: string;
@@ -19,7 +18,6 @@ interface PortraitCardProps {
 function OrnamentalPortraitCard({
   roleLabel,
   name,
-  qualification,
   bio,
   imageSrc,
   imageAlt,
@@ -61,9 +59,6 @@ function OrnamentalPortraitCard({
         <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-[0.06em] text-[#4A0E17]">
           {name}
         </h3>
-        <p className="font-serif text-base sm:text-lg font-semibold tracking-wide text-[#946D22]">
-          {qualification}
-        </p>
         <p className="pt-1 font-serif italic text-base leading-relaxed text-[#5F3D40]">
           {bio}
         </p>
@@ -98,7 +93,6 @@ export function CoupleSection() {
           <OrnamentalPortraitCard
             roleLabel="The Groom"
             name={couple.groomName}
-            qualification={couple.groomQualification}
             bio={couple.groomBio}
             imageSrc={couple.groomPhoto}
             imageAlt={`Portrait of ${couple.groomName}`}
@@ -113,7 +107,6 @@ export function CoupleSection() {
           <OrnamentalPortraitCard
             roleLabel="The Bride"
             name={couple.brideName}
-            qualification={couple.brideQualification}
             bio={couple.brideBio}
             imageSrc={couple.bridePhoto}
             imageAlt={`Portrait of ${couple.brideName}`}

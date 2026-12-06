@@ -15,7 +15,9 @@ interface EnvelopeIntroProps {
 export function EnvelopeIntro({ isOpen, onComplete }: EnvelopeIntroProps) {
   return (
     <AnimatePresence>
-      {isOpen && <EnvelopeVideoStage key="envelope-video-stage" onComplete={onComplete} />}
+      {isOpen && (
+        <EnvelopeVideoStage key="envelope-video-stage" onComplete={onComplete} />
+      )}
     </AnimatePresence>
   );
 }
@@ -72,18 +74,18 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="maroon-velvet fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-[#EFE7D8]"
       role="dialog"
       aria-modal="true"
       aria-label="Wedding Invitation Envelope"
     >
-      {/* True edge-to-edge full-screen on mobile (extends behind iOS top & bottom bars); 9:16 portrait on desktop */}
-      <div className="fixed -inset-y-16 inset-x-0 sm:static sm:h-[100dvh] sm:w-auto sm:aspect-[9/16] sm:max-w-full overflow-hidden sm:shadow-[0_0_80px_rgba(0,0,0,0.85)]">
-        {/* Instant 0ms poster image underneath so iOS Safari & mobile never show blank maroon */}
+      {/* Edge-to-edge full-viewport on mobile; crisp 9:16 portrait on desktop */}
+      <div className="relative h-full w-full sm:h-[100dvh] sm:w-auto sm:aspect-[9/16] sm:max-w-full overflow-hidden sm:shadow-[0_0_80px_rgba(74,14,23,0.18)]">
+        {/* Instant 0ms poster image underneath so mobile & Safari never flash blank */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/intro-poster.jpg"
-          alt="Maroon wedding invitation envelope with gold wax seal"
+          alt="Ivory pearl wedding invitation envelope with gold wax seal"
           fetchPriority="high"
           decoding="sync"
           className="absolute inset-0 h-full w-full object-cover"
@@ -103,7 +105,7 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
           }`}
         />
 
-        {/* Interactive Tap Overlay (clean words only, lower down) */}
+        {/* Interactive Tap Overlay */}
         <AnimatePresence>
           {stage === "idle" && (
             <motion.button
@@ -112,19 +114,11 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
               initial={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.25 } }}
               aria-label="Tap to Open Wedding Invitation"
-              className="group absolute inset-0 z-20 flex flex-col items-center justify-end pb-32 sm:pb-16 cursor-pointer focus:outline-none"
+              className="group absolute inset-0 z-20 flex flex-col items-center justify-end pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pb-12 cursor-pointer focus:outline-none"
             >
-              <motion.span
-                animate={{ opacity: [0.8, 1, 0.8] }}
-                transition={{
-                  duration: 2.2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="font-display text-xs sm:text-sm tracking-[0.28em] uppercase text-[#FAF0D7] drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] transition-transform duration-200 group-hover:scale-105"
-              >
+              <span className="rounded-full border border-[#C99E46]/55 bg-[#FAF4E8]/82 px-5 py-2 font-display text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#4A0E17] shadow-[0_6px_24px_rgba(74,14,23,0.14)] backdrop-blur-sm transition-transform duration-200 group-hover:scale-105 animate-pulse">
                 {WEDDING_CONFIG.intro.tapPrompt}
-              </motion.span>
+              </span>
             </motion.button>
           )}
         </AnimatePresence>
