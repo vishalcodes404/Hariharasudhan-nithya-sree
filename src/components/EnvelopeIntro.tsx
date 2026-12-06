@@ -74,13 +74,13 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="safari-full-bleed z-50 flex items-center justify-center overflow-hidden bg-[#EFE7D8] touch-none select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-black touch-none select-none"
       role="dialog"
       aria-modal="true"
       aria-label="Wedding Invitation Envelope"
     >
-      {/* Edge-to-edge full-viewport on mobile; crisp 9:16 portrait on desktop */}
-      <div className="relative h-full w-full sm:h-[100dvh] sm:w-auto sm:aspect-[9/16] sm:max-w-full overflow-hidden sm:shadow-[0_0_80px_rgba(74,14,23,0.18)]">
+      {/* Full-viewport on mobile; crisp 9:16 portrait on desktop */}
+      <div className="relative h-full w-full sm:h-[100dvh] sm:w-auto sm:aspect-[9/16] sm:max-w-full overflow-hidden bg-black">
         {/* Instant 0ms poster image underneath so mobile & Safari never flash blank */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -88,7 +88,7 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
           alt="Ivory pearl wedding invitation envelope with gold wax seal"
           fetchPriority="high"
           decoding="sync"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
 
         <video
@@ -100,7 +100,7 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
           muted
           onTimeUpdate={handleTimeUpdate}
           onEnded={triggerWhiteFade}
-          className={`relative z-10 h-full w-full object-cover transition-opacity duration-150 ${
+          className={`relative z-10 h-full w-full object-cover object-center transition-opacity duration-150 ${
             stage === "idle" ? "opacity-0" : "opacity-100"
           }`}
         />
@@ -114,7 +114,7 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
               initial={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.25 } }}
               aria-label="Tap to Open Wedding Invitation"
-              className="group absolute inset-0 z-20 flex flex-col items-center justify-end pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+3.75rem))] sm:pb-12 cursor-pointer focus:outline-none"
+              className="group absolute inset-0 z-20 flex flex-col items-center justify-end pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:pb-12 cursor-pointer focus:outline-none"
             >
               <span className="rounded-full border border-[#C99E46]/55 bg-[#FAF4E8]/82 px-5 py-2 font-display text-[11px] sm:text-xs tracking-[0.26em] uppercase text-[#4A0E17] shadow-[0_6px_24px_rgba(74,14,23,0.14)] backdrop-blur-sm transition-transform duration-200 group-hover:scale-105 animate-pulse">
                 {WEDDING_CONFIG.intro.tapPrompt}

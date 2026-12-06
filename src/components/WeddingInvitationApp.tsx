@@ -52,13 +52,19 @@ function WeddingInvitationContent() {
   const [introOpen, setIntroOpen] = useState(true);
   const { startMusic } = useWeddingAudio();
 
+  // Keep Safari top/bottom chrome & document background pure black during intro, ivory on main page
   useEffect(() => {
-    if (!introOpen) return;
-    const prevHtmlOverscroll = document.documentElement.style.overscrollBehavior;
-    document.documentElement.style.overscrollBehavior = "none";
-    return () => {
-      document.documentElement.style.overscrollBehavior = prevHtmlOverscroll;
-    };
+    const bgColor = introOpen ? "#000000" : "#FAF4E8";
+    document.documentElement.style.backgroundColor = bgColor;
+    document.body.style.backgroundColor = bgColor;
+
+    let themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!themeMeta) {
+      themeMeta = document.createElement("meta");
+      themeMeta.name = "theme-color";
+      document.head.appendChild(themeMeta);
+    }
+    themeMeta.content = bgColor;
   }, [introOpen]);
 
   const handleIntroComplete = useCallback(() => {
@@ -67,31 +73,36 @@ function WeddingInvitationContent() {
   }, [startMusic]);
 
   return (
-    <div
-      className={`w-full bg-[#EADBC2] flex justify-center overflow-x-clip ${
-        introOpen ? "h-[100svh] overflow-hidden" : "safari-app-min-h"
-      }`}
-    >
-      <div className="paper-texture relative safari-app-min-h w-full sm:max-w-[460px] sm:shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-clip">
-        <EnvelopeIntro
-          isOpen={introOpen}
-          onComplete={handleIntroComplete}
-        />
+    <>
+      <EnvelopeIntro
+        isOpen={introOpen}
+        onComplete={handleIntroComplete}
+      />
 
-        <FloatingAudioButton hidden={introOpen} />
+      <FloatingAudioButton hidden={introOpen} />
 
-        <PetalLayer active={!introOpen} />
+      <PetalLayer active={!introOpen} />
 
-        <main className="relative z-20">
-          <HeroSection />
-          <CoupleSection />
-          <CountdownSection />
-          <EventsSection />
-          <VenueSection />
-          <ClosingSection />
-        </main>
+      <div
+        className={
+          introOpen
+            ? "fixed inset-0 overflow-hidden bg-black flex justify-center"
+            : "safari-app-min-h w-full bg-[#EADBC2] flex justify-center overflow-x-clip"
+        }
+        aria-hidden={introOpen}
+      >
+        <div className="paper-texture relative safari-app-min-h w-full sm:max-w-[460px] sm:shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-clip">
+          <main className="relative z-20">
+            <HeroSection />
+            <CoupleSection />
+            <CountdownSection />
+            <EventsSection />
+            <VenueSection />
+            <ClosingSection />
+          </main>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
