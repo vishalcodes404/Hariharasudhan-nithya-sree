@@ -11,12 +11,14 @@ import React, {
 
 interface AudioContextValue {
   isPlaying: boolean;
+  unlockMusic: () => void;
   startMusic: () => void;
   toggleMusic: () => void;
 }
 
 const WeddingAudioContext = createContext<AudioContextValue>({
   isPlaying: false,
+  unlockMusic: () => {},
   startMusic: () => {},
   toggleMusic: () => {},
 });
@@ -33,10 +35,35 @@ export function WeddingAudioProvider({
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  // Unlock <audio> inside the user's tap gesture on mobile Safari/Chrome without playing sound yet
+  const unlockMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    audio.muted = true;
+    const playPromise = audio.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          audio.pause();
+          audio.currentTime = 0;
+          audio.muted = false;
+        })
+        .catch(() => {
+          audio.muted = false;
+        });
+    } else {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.muted = false;
+    }
+  }, []);
+
   const startMusic = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
+    audio.muted = false;
     audio.volume = 0.85;
     const playPromise = audio.play();
     if (playPromise !== undefined) {
@@ -75,12 +102,14 @@ export function WeddingAudioProvider({
   }, []);
 
   return (
-    <WeddingAudioContext.Provider value={{ isPlaying, startMusic, toggleMusic }}>
+    <WeddingAudioContext.Provider
+      value={{ isPlaying, unlockMusic, startMusic, toggleMusic }}
+    >
       <audio
         ref={audioRef}
         src="/audio/wedding-song.mp3"
         loop
-        preload="metadata"
+        preload="auto"
         playsInline
       />
       {children}

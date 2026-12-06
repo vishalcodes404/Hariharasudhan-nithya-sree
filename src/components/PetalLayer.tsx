@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 interface Petal {
   id: number;
@@ -22,7 +22,7 @@ const PETAL_COLORS = [
   "#FFF7EB",
 ];
 
-// 14 GPU-composited CSS petals for zero main-thread JS overhead
+// 14 GPU-composited CSS petals for continuous, zero-jank full-time flow
 const PETALS: Petal[] = Array.from({ length: 14 }).map((_, i) => ({
   id: i,
   left: (i * 7.1 + (i % 3) * 2.1) % 96,
@@ -36,19 +36,7 @@ const PETALS: Petal[] = Array.from({ length: 14 }).map((_, i) => ({
 }));
 
 export function PetalLayer({ active }: { active: boolean }) {
-  const [flowing, setFlowing] = useState(false);
-
-  useEffect(() => {
-    if (!active) return;
-    const startTimer = window.setTimeout(() => setFlowing(true), 0);
-    const stopTimer = window.setTimeout(() => setFlowing(false), 15000);
-    return () => {
-      window.clearTimeout(startTimer);
-      window.clearTimeout(stopTimer);
-    };
-  }, [active]);
-
-  if (!flowing) return null;
+  if (!active) return null;
 
   return (
     <div

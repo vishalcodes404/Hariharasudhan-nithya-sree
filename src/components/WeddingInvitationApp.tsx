@@ -48,8 +48,9 @@ function FloatingAudioButton({ hidden }: { hidden: boolean }) {
   );
 }
 
-export function WeddingInvitationApp() {
+function WeddingInvitationContent() {
   const [introOpen, setIntroOpen] = useState(true);
+  const { startMusic } = useWeddingAudio();
 
   useEffect(() => {
     document.body.style.overflow = introOpen ? "hidden" : "";
@@ -60,33 +61,39 @@ export function WeddingInvitationApp() {
 
   const handleIntroComplete = useCallback(() => {
     setIntroOpen(false);
-  }, []);
+    startMusic();
+  }, [startMusic]);
 
+  return (
+    <div className="min-h-[100dvh] w-full bg-[#EADBC2] flex justify-center overflow-x-hidden">
+      <div className="paper-texture relative min-h-[100dvh] w-full sm:max-w-[460px] sm:shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-hidden">
+        <EnvelopeIntro
+          isOpen={introOpen}
+          onComplete={handleIntroComplete}
+        />
+
+        <FloatingAudioButton hidden={introOpen} />
+
+        <PetalLayer active={!introOpen} />
+
+        <main className="relative z-20">
+          <HeroSection />
+          <CoupleSection />
+          <CountdownSection />
+          <EventsSection />
+          <VenueSection />
+          <ClosingSection />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export function WeddingInvitationApp() {
   return (
     <MotionConfig reducedMotion="user">
       <WeddingAudioProvider>
-        {/* Full-screen on mobile; mobile-proportioned invitation frame on laptop/desktop */}
-        <div className="min-h-[100dvh] w-full bg-[#EADBC2] flex justify-center overflow-x-hidden">
-          <div className="paper-texture relative min-h-[100dvh] w-full sm:max-w-[460px] sm:shadow-[0_0_80px_rgba(74,14,23,0.18)] overflow-x-hidden">
-            <EnvelopeIntro
-              isOpen={introOpen}
-              onComplete={handleIntroComplete}
-            />
-
-            <FloatingAudioButton hidden={introOpen} />
-
-            <PetalLayer active={!introOpen} />
-
-            <main className="relative z-20">
-              <HeroSection />
-              <CoupleSection />
-              <CountdownSection />
-              <EventsSection />
-              <VenueSection />
-              <ClosingSection />
-            </main>
-          </div>
-        </div>
+        <WeddingInvitationContent />
       </WeddingAudioProvider>
     </MotionConfig>
   );

@@ -26,7 +26,7 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
   const [stage, setStage] = useState<IntroStage>("idle");
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const completedRef = useRef(false);
-  const { startMusic } = useWeddingAudio();
+  const { unlockMusic } = useWeddingAudio();
 
   const triggerWhiteFade = useCallback(() => {
     setStage((prev) => (prev === "fading-white" ? prev : "fading-white"));
@@ -34,7 +34,7 @@ function EnvelopeVideoStage({ onComplete }: { onComplete: () => void }) {
 
   const handleTapToOpen = async () => {
     if (stage !== "idle") return;
-    startMusic();
+    unlockMusic();
     setStage("playing");
 
     const video = videoRef.current;
